@@ -84,6 +84,17 @@
       var href = link.getAttribute("href");
       if (href === current) link.classList.add("is-active");
     });
+
+    // نوار تماس چسبیده به پایین در موبایل
+    if (window.matchMedia("(max-width: 720px)").matches && !el(".mobile-bar")) {
+      var bar = document.createElement("div");
+      bar.className = "mobile-bar";
+      bar.innerHTML =
+        '<a class="btn btn--primary" data-href="tel" href="tel:09107426073">تماس تلفنی</a>' +
+        '<a class="btn btn--accent" data-href="whatsapp" data-msg="سلام، برای جامبو بگ استعلام قیمت می‌خواهم." href="contact.html">واتساپ</a>';
+      document.body.appendChild(bar);
+      applyConfig();
+    }
   }
 
   /* ---------- فیلتر محصولات ---------- */
